@@ -72,7 +72,9 @@
     if (!points.length) return;
     tiles();
     const short = points.length < 3;
-    const list = short ? [points[0], points[0], points[points.length - 1]] : points;
+    const end = points[points.length - 1];
+    // A tap has no length, and canvas skips zero-length lines. The tiny offset turns it into a dot.
+    const list = short ? [points[0], points[0], { x: end.x + 0.5, y: end.y, f: end.f }] : points;
     const start = short ? 1 : Math.max(1, from);
     ctx.lineCap = ctx.lineJoin = 'round';
 

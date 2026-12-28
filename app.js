@@ -36,8 +36,8 @@
 
     // Narrow screens have no room beside the word, so the pen comes to rest lying below it.
     const lying = band.clientWidth < 1200;
-    const k = Math.min((paper.w - 14 * dpr) / 470, (glass.w - 14 * dpr) / 420, (glass.h * (lying ? 0.7 : 0.9)) / 372);
-    const dy = glass.y + (glass.h - 372 * k) * (lying ? 0.2 : 0.5) - 58 * k;
+    const k = Math.min((paper.w - 14 * dpr) / 470, (glass.w - 14 * dpr) / 420, (glass.h * (lying ? 0.62 : 0.9)) / 372);
+    const dy = glass.y + (glass.h - 372 * k) * (lying ? 0.14 : 0.5) - 58 * k;
     thickness = Math.max(3.4 * dpr, 12.5 * k);
     wordPoints = Ink.word(k, paper.x + paper.w - 8 * dpr, glass.x + 8 * dpr, dy);
     const last = wordPoints[wordPoints.length - 1];

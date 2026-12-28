@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Duopen: ein Stift für Papier und Tablet</title>
+<meta name="description" content="Der Duopen schreibt auf Papier wie ein Bleistift, und Tablets und Handys erkennen ihn als Stift. Er hat keine Elektronik und muss nicht geladen werden.">
+<link rel="canonical" href="https://fieteytx.github.io/duopen/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Duopen: ein Stift für Papier und Tablet">
+<meta property="og:description" content="Papier war gestern? Digital ist heute? Wir können beides!">
+<meta property="og:url" content="https://fieteytx.github.io/duopen/">
+<meta property="og:image" content="https://fieteytx.github.io/duopen/img/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4600">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="ink.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#aufbau">Zum Inhalt springen</a>
+
+<header class="hero">
+  <div class="top wrap">
+    <a class="brand" href="./">Duopen</a>
+    <nav aria-label="Abschnitte">
+      <a href="#aufbau">Aufbau</a>
+      <a href="#umfrage">Umfrage</a>
+      <a href="#preise">Preise</a>
+      <a href="#projektplan">Projektplan</a>
+    </nav>
+  </div>
+
+  <h1 class="sr">Duopen, ein Stift für Papier und Tablet</h1>
+  <div class="band">
+    <div class="sheet"><p class="hint">Schreib selbst etwas, auch quer über beide Seiten.</p></div>
+    <div class="tablet"><div class="screen"></div></div>
+    <canvas role="img" aria-label="Das Wort Duopen, von Hand geschrieben: „Duo“ mit Bleistift auf Karopapier, „pen“ in Orange auf einem Tablet"></canvas>
+    <div class="toolbar" role="group" aria-label="Stiftfarbe auf dem Tablet">
+      <button type="button" class="dot orange" data-color="#ff4600" aria-pressed="true" aria-label="Orange"></button>
+      <button type="button" class="dot black" data-color="#2b2c30" aria-pressed="false" aria-label="Schwarz"></button>
+      <button type="button" class="dot blue" data-color="#2467b3" aria-pressed="false" aria-label="Blau"></button>
+      <button type="button" class="erase">Radieren</button>
+    </div>
+    <img class="pen" src="img/duopen.webp" alt="" width="1400" height="153" hidden>
+  </div>
+
+  <div class="claim wrap">
+    <p class="slogan"><span>Papier war gestern?</span> <span>Digital ist heute?</span> <span>Wir können beides!</span></p>
+    <div class="intro">
+      <p>Der Duopen schreibt mit einer Graphitmine. Auf Papier ist er ein Bleistift, und Tablets und Handys erkennen ihn als Eingabestift. Er hat keine Elektronik und muss nicht geladen werden.</p>
+      <p>Noch ist er in Planung und nicht zu kaufen.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="problem wrap">
+    <img class="many" src="img/stifte.webp" alt="Neun verschiedene Stifte, dicht nebeneinander" width="1088" height="1520" loading="lazy">
+    <div class="text">
+      <h2>Zu viele Stifte in der Federtasche</h2>
+      <p>Wer vom Heft aufs Tablet wechselt, muss auch den Stift wechseln. Deshalb liegen zu viele verschiedene in der Federtasche, und die ist immer schwer. Manche sind schnell leer und bleiben trotzdem im Rucksack.</p>
+      <p>Wir wollen dafür einen einzigen Stift bauen, der auf Papier, Tablet und Handy schreibt.</p>
+    </div>
+    <img class="one" src="img/duopen-oben.webp" alt="Ein einzelner Duopen" width="400" height="1400" loading="lazy">
+  </section>
+
+  <section class="build" id="aufbau">
+    <div class="wrap">
+      <h2>Aufbau</h2>
+      <div class="stage">
+        <div class="parts" aria-hidden="true">
+          <img class="part inner teil-mine" src="img/teil-mine.webp" alt="">
+          <img class="part inner teil-feder" src="img/teil-feder.webp" alt="">
+          <img class="part inner teil-fuehrung" src="img/teil-fuehrung.webp" alt="">
+          <img class="part inner teil-knopf" src="img/teil-knopf.webp" alt="">
+          <img class="part outer teil-huelle" src="img/teil-huelle.webp" alt="">
+          <img class="part outer teil-spitze" src="img/teil-spitze.webp" alt="">
+          <img class="part outer teil-griff" src="img/teil-griff.webp" alt="">
+        </div>
+        <dl class="labels">
+          <div class="up l-spitze"><dt>Spitze</dt><dd>hier kommt die Mine heraus</dd></div>
+          <div class="up l-griff"><dt>Griff</dt><dd>rutschfest</dd></div>
+          <div class="up l-huelle"><dt>Hülle</dt><dd>Aluminium oder Kunststoff</dd></div>
+          <div class="down l-mine"><dt>Mine</dt><dd>wie beim Fallbleistift</dd></div>
+          <div class="down l-feder"><dt>Feder</dt><dd>drückt die Mine nach vorne</dd></div>
+          <div class="down l-fuehrung"><dt>Führung</dt><dd>führt die Mine</dd></div>
+          <div class="down l-knopf"><dt>Druckknopf</dt><dd>schiebt die Mine heraus</dd></div>
+        </dl>
+      </div>
+      <div class="control">
+        <label for="open">Stift auseinandernehmen</label>
+        <input id="open" type="range" min="0" max="100" value="100">
+      </div>
+      <div class="facts">
+        <p>Die Mine besteht aus einem Graphitgemisch. Auf Papier sieht man ihren Strich wie den eines Bleistifts, und das Tablet erkennt das Gemisch als Stift.</p>
+        <p>Ein Druck auf den Knopf schiebt die Mine weiter heraus. Ist sie leer, setzt man eine neue ein und schreibt weiter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="survey" id="umfrage">
+    <div class="wrap">
+      <div class="text">
+        <h2>28 Leute aus unserem Jahrgang</h2>
+        <p>Wir haben sie gefragt, ob sie den Duopen kaufen würden. Von den 15 Befragten, die ein Tablet besitzen, sagten 9 ja.</p>
+      </div>
+      <table>
+        <caption class="sr">Ergebnis der Umfrage, 28 Befragte</caption>
+        <thead class="sr"><tr><th scope="col">Antwort</th><th scope="col">Strichliste</th><th scope="col">Personen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Würden ihn kaufen</th><td class="tally" data-count="9" aria-hidden="true"></td><td class="num">9</td></tr>
+          <tr><th scope="row">Würden ihn nicht kaufen</th><td class="tally" data-count="6" aria-hidden="true"></td><td class="num">6</td></tr>
+          <tr><th scope="row">Besitzen kein Tablet</th><td class="tally" data-count="13" aria-hidden="true"></td><td class="num">13</td></tr>
+        </tbody>
+      </table>
+      <p class="after">Gedacht ist der Duopen für Schüler und Studierende, für Lehrer und für alle, die viel schreiben. Rund 50&nbsp;% der Schulkinder in Deutschland benutzen im Unterricht ein Tablet, das ergab 2024 eine <a href="#quellen">Umfrage im Auftrag der DEVK</a>.</p>
+    </div>
+  </section>
+
+  <section class="prices wrap" id="preise">
+    <div class="text">
+      <h2>Preisvergleich</h2>
+      <p>Ein Produkt, das beides kann, haben wir auf dem Markt nicht gefunden. Es gibt Bleistifte, und es gibt Tablet-Stifte.</p>
+    </div>
+    <table>
+      <caption class="sr">Preise und Einsatz von Bleistift, Duopen und Apple Pencil</caption>
+      <thead><tr><th scope="col"><span class="sr">Stift</span></th><th scope="col">Papier</th><th scope="col">Tablet</th><th scope="col" class="price">Preis</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bleistift<i class="lead p-bleistift"></i></th><td>ja</td><td class="no">nein</td><td class="price">1,09&nbsp;€</td></tr>
+        <tr class="ours"><th scope="row">Duopen mit einer Mine<i class="lead p-duopen"></i></th><td>ja</td><td>ja</td><td class="price">19,99&nbsp;€</td></tr>
+        <tr><th scope="row">Apple Pencil (USB-C)<i class="lead p-apple"></i></th><td class="no">nein</td><td>ja</td><td class="price">67,99&nbsp;€</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Eine Ersatzmine für den Duopen soll 3,99&nbsp;€ kosten. Die anderen Preise sind vom November 2026.</p>
+  </section>
+
+  <section class="plan" id="projektplan">
+    <div class="wrap">
+      <div class="steps">
+        <h2>Projektplan</h2>
+        <ol>
+          <li><h3>Finanzierung</h3><p>Wir brauchen 5.000&nbsp;€. Das Geld kommt aus Eigenkapital und aus Spenden von Freunden und Familie.</p></li>
+          <li><h3>Produktion</h3><p>Die Stifte werden hergestellt und zu uns geliefert. Wir lagern sie zu Hause und packen sie selbst ein.</p></li>
+          <li><h3>Website und Werbung</h3><p>Neben dieser Seite werben wir auf TikTok und Instagram. Das kostet uns nichts.</p></li>
+          <li><h3>Verkauf</h3><p>Der Stift kostet mit einer Mine 19,99&nbsp;€, jede weitere Mine 3,99&nbsp;€. Wir wollen ihn auch an Vereine verkaufen, zum Beispiel an den KTV.</p></li>
+        </ol>
+      </div>
+      <figure>
+        <img src="img/werbung.jpg" alt="Werbebild: Der Duopen liegt quer über einem Karoheft und einem Tablet, darüber der Slogan „Papier war gestern? Digital ist heute? Wir können beides!“" width="1080" height="1350" loading="lazy">
+        <figcaption>Unser Werbebild für Instagram und TikTok</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="making wrap">
+    <div class="text">
+      <h2>Herstellung</h2>
+      <p>Diese Firmen haben wir uns dafür ausgesucht. Unser Team besteht am Anfang aus zwei Leuten, die sich Arbeit und Geld gerecht teilen. Später wollen wir Mitarbeiter einstellen.</p>
+    </div>
+    <table>
+      <caption class="sr">Hersteller und Kosten</caption>
+      <thead><tr><th scope="col">Teil</th><th scope="col">Firma</th><th scope="col">Kosten</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Minen</th><td>MICRO Corp aus Südkorea, stellt seit Jahren Minen her</td><td>ca. 1.200&nbsp;€ für 1.000 Stück</td></tr>
+        <tr><th scope="row">Basisstift</th><td>CONSTIN, ein Unternehmen für Engineering</td><td>ca. 4 bis 6&nbsp;€ pro Stück</td></tr>
+        <tr><th scope="row">Verpackung</th><td>CONSTIN</td><td>keine Angabe</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="odds wrap">
+    <h2>Chancen und Risiken</h2>
+    <table>
+      <thead><tr><th scope="col">Wenn es klappt</th><th scope="col">Wenn nicht</th></tr></thead>
+      <tbody>
+        <tr><td>Die Leute merken, wie nützlich der Stift ist, und kaufen ihn.</td><td>Das Geld reicht nicht, und wir können das Projekt nicht umsetzen.</td></tr>
+        <tr><td>Durch den Verkauf entsteht ein großes Unternehmen.</td><td>Niemand erkennt den Nutzen, und die Stifte werden nicht verkauft.</td></tr>
+        <tr><td>Der Duopen wird international bekannt.</td><td>Das Unternehmen geht pleite, und wir haften mit unserem Privateigentum.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="green">
+    <div class="wrap">
+      <h2>Nachhaltigkeit</h2>
+      <div>
+        <p>Der Duopen soll aus recyceltem Restmüll hergestellt werden. Seltene Materialien braucht er nicht, und an der Herstellung sollen keine Kinder arbeiten.</p>
+        <p>Wir haben uns außerdem vorgenommen, Geld zu spenden: für Nachhaltigkeit und an Hilfsorganisationen, die gegen Kinderarbeit kämpfen.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <section id="quellen">
+      <h2>Quellen</h2>
+      <ul>
+        <li><a href="https://www.lionshome.de/de-de/search_details/details/ean:4005401170013/" rel="noopener">Preis Bleistift, lionshome.de</a></li>
+        <li><a href="https://www.preis.info/product/Apple-Pencil-USBC-MUWA3ZMA?pid=p13481182923&amp;p=366571&amp;gtin=0195949133695" rel="noopener">Preis Apple Pencil (USB-C), preis.info</a></li>
+        <li><a href="https://www.devk.de/unternehmen/presse/pressemitteilungen/tabletnutzung-schulkinder-22-07-2024" rel="noopener">Tabletnutzung von Schulkindern, DEVK, 22.07.2024</a></li>
+        <li><a href="https://en.micro-pen.co.kr/" rel="noopener">MICRO Corp</a></li>
+        <li><a href="https://constin.de/en/construction-of-housings-for-electronic-devices/" rel="noopener">CONSTIN GmbH</a></li>
+      </ul>
+    </section>
+    <div class="about">
+      <p class="brand">Duopen</p>
+      <p>Ein Schulprojekt von Pencilmania aus dem Fach AWT. Der Stift auf den Bildern ist ein 3D-Modell.</p>
+      <p>Diese Seite setzt keine Cookies. Sie liegt bei GitHub, das beim Aufruf deine IP-Adresse verarbeitet.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
